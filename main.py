@@ -1,6 +1,3 @@
-# main.py
-# This is the command-line interface (CLI) menu for the support system.
-
 from support_desk import SupportDesk
 from services.storage import save_tickets
 
@@ -22,7 +19,6 @@ def show_menu():
 
 
 def get_ticket_id_input(prompt_text):
-    """Safely read a whole number from the user, without crashing on bad input."""
     text = input(prompt_text)
     if text.isdigit():
         return int(text)

@@ -1,8 +1,3 @@
-# support_desk.py
-# This file defines the SupportDesk class.
-# SupportDesk uses COMPOSITION: it CONTAINS a list of tickets and a
-# set of agents, and coordinates the whole workflow between them.
-
 from services.router import route_ticket
 from services.storage import save_tickets, load_tickets
 from models.ticket import BillingTicket, TechnicalTicket, AccountTicket, GeneralTicket
@@ -11,10 +6,9 @@ from models.agent import BillingAgent, TechnicalAgent, AccountAgent, GeneralSupp
 
 class SupportDesk:
     def __init__(self):
-        self.tickets = load_tickets()          # list of Ticket objects
+        self.tickets = load_tickets()          
         self.next_id = len(self.tickets) + 1
 
-        # Composition: the desk CONTAINS agent objects.
         self.agents = {
             "Billing": BillingAgent("Sara"),
             "Technical": TechnicalAgent("Ali"),
@@ -40,7 +34,6 @@ class SupportDesk:
         return ticket
 
     def route_ticket(self, ticket):
-        """Find the right agent, then let that agent handle the ticket (polymorphism)."""
         agent = route_ticket(ticket, self.agents)
         result_message = agent.handle_ticket(ticket)
         save_tickets(self.tickets)
@@ -73,5 +66,4 @@ class SupportDesk:
         return counts
 
     def __len__(self):
-        # This lets you write len(support_desk) in main.py
         return len(self.tickets)
